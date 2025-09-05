@@ -11,16 +11,12 @@ db = firestore.client() # Get a Firestore client instance
 
 @app.route('/')
 def hello_world():
-  return render_template('home.html', page_title='Home Page', content_type='dynamic')
+  return render_template('home.html', page_title='Sistema de Facturacion', content_type='dynamic')
 
 @app.route('/facturas', methods=['GET'])
 def find_facturas():
   dia_semana = request.args.get('dia_semana')
   forma_pago = request.args.get('forma_pago')
-
-  print('dia_semana: ', dia_semana)
-  print('forma_pago: ', forma_pago)
-
   db_collection = db.collection('Facturas')
 
   if forma_pago is not None:

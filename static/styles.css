@@ -1,0 +1,88 @@
+
+:root {
+  --_gradient-blend-mode: normal;
+  --_gradient-blur: 0px;
+}
+
+* {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.bg {
+  background: radial-gradient(at 11% 3%, #DAE7F0 0px, transparent 50%),
+    radial-gradient(at 92% 34%, #C4E7FF 0px, transparent 50%),
+    radial-gradient(at 94% 80%, #B1DAFC 0px, transparent 50%),
+    radial-gradient(at 12% 63%, #9DD1FC 0px, transparent 50%),
+    radial-gradient(at 25% 10%, #3D9BBA 0px, transparent 50%) #FCFCFC;
+  mix-blend-mode: var(--_gradient-blend-mode);
+  min-height: 100vh;
+  /* display: flex;
+  justify-content: center;
+  align-items: center; */
+}
+
+.frosted-backdrop {
+  background: rgba(255, 255, 255, 0.40);
+  backdrop-filter: blur(var(--_gradient-blur)) contrast(100%) brightness(100%);
+  -webkit-backdrop-filter: blur(var(--_gradient-blur)) contrast(100%) brightness(100%);
+  border-radius: 1rem;
+  margin-left: 100px;
+  margin-right: 100px;
+  padding: 2rem;
+  color: #333;
+}
+
+.filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filters label {
+  font-weight: bold;
+}
+
+.filters input {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid #ccc;
+}
+
+.filters button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 0.5rem;
+  background-color: #3D9BBA;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filters button:hover {
+  background-color: #2c7d96;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background-color: #3D9BBA;
+  color: white;
+}
+
+tr:hover {
+  background-color: #f0f8ff;
+}

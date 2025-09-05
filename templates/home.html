@@ -1,14 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
 
-<h1>{{ page_title }}</h1>
-<div>
-    <h5>Hello from Flask!</h5>
-    <p>This is a {{ content_type }} page.</p>
-    <p>Result: {{ content_type }}</p>
-    <button onclick="readFactura()">Leer</button>
-</div>
+<head>
+  <meta charset="UTF-8">
+  <title>{{ page_title }}</title>
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+</head>
 
-<script>
-  const readFactura = () => {
-    console.log('hola')
-  }
-</script>
+<body class="bg">
+  <div class="frosted-backdrop">
+    <h1>Consulta de Facturas</h1>
+    <div class="filters">
+      <label for="dia_semana">Día de la semana:</label>
+      <input type="text" id="dia_semana" placeholder="Ej: Lunes">
+
+      <label for="forma_pago">Forma de pago:</label>
+      <input type="text" id="forma_pago" placeholder="Ej: Tarjeta">
+
+      <button id="btnBuscar">Buscar</button>
+    </div>
+
+    <table id="facturasTable">
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Día Semana</th>
+          <th>Número Factura</th>
+          <th>Forma Pago</th>
+          <th>Valor</th>
+        </tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const btnBuscar = document.getElementById("btnBuscar");
+    const tableBody = document.querySelector("#facturasTable tbody");
+
+    async function fetchFacturas() {
+      const dia_semana = document.getElementById("dia_semana").value.trim().capitalize();
+      const forma_pago = document.getElementById("forma_pago").value.trim();
+      let url = "/facturas?";
+
+      if (dia_semana) url += `dia_semana=${encodeURIComponent(dia_semana)}&`;
+      if (forma_pago) url += `forma_pago=${encodeURIComponent(forma_pago)}&`;
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+        tableBody.innerHTML = "";
+
+        if (data.length === 0) {
+          tableBody.innerHTML = `<tr><td colspan="5">No se encontraron resultados</td></tr>`;
+          return;
+        }
+
+        // Poblar tabla
+        data.forEach(factura => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td>${factura.cliente || ""}</td>
+            <td>${factura.dia_semana || ""}</td>
+            <td>${factura.factura_numero || ""}</td>
+            <td>${factura.forma_pago || ""}</td>
+            <td>${factura.valor || ""}</td>
+          `;
+          tableBody.appendChild(row);
+        });
+      } catch (error) {
+        console.error("Error consultando facturas:", error);
+      }
+    }
+    btnBuscar.addEventListener("click", fetchFacturas);
+    window.addEventListener("DOMContentLoaded", fetchFacturas);
+  </script>
+</body>
+
+</html>
